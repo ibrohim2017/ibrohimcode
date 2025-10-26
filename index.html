@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPro - Premium O'quv Platformasi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --dark: #1f2937;
+            --darker: #111827;
+            --light: #f8fafc;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --sidebar-width: 280px;
+            --header-height: 70px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .premium-container {
+            width: 100%;
+            max-width: 1400px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            display: flex;
+            min-height: 90vh;
+        }
+
+        /* Premium Sidebar */
+        .premium-sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--darker) 0%, var(--dark) 100%);
+            color: white;
+            padding: 30px 0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="white"><circle cx="50" cy="50" r="2"/></svg>') repeat;
+        }
+
+        .premium-logo {
+            display: flex;
+            align-items: center;
+            padding: 0 25px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .premium-logo i {
+            font-size: 32px;
+            margin-right: 12px;
+            color: var(--accent);
+        }
+
+        .premium-logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .premium-logo .badge {
+            background: var(--accent);
+            color: var(--darker);
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 20px;
+            margin-left: 10px;
+            font-weight: 700;
+        }
+
+        .premium-menu {
+            flex: 1;
+            padding: 0 15px;
+            position: relative;
+        }
+
+        .menu-title {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 20px 15px 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+        }
+
+        .premium-menu-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 15px;
+            border-radius: 12px;
+            margin-bottom: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-menu-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .premium-menu-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .premium-menu-item.active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .premium-menu-item.active::before {
+            transform: scaleY(1);
+        }
+
+        .premium-menu-item i {
+            margin-right: 15px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        .premium-menu-item span {
+            font-weight: 500;
+        }
+
+        .premium-progress {
+            margin: 30px 15px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .progress-title {
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+        }
+
+        .premium-progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .premium-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--secondary));
+            border-radius: 10px;
+            width: 75%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background-image: linear-gradient(-45deg, rgba(255, 255, 255, 0.2) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.2) 75%, transparent 75%, transparent);
+            background-size: 20px 20px;
+            animation: move 1s linear infinite;
+        }
+
+        @keyframes move {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 20px 0;
+            }
+        }
+
+        .progress-text {
+            font-size: 13px;
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Premium Main Content */
+        .premium-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--light);
+        }
+
+        .premium-header {
+            height: var(--header-height);
+            background: white;
+            padding: 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .premium-search {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            border-radius: 50px;
+            padding: 10px 20px;
+            width: 400px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .premium-search:focus-within {
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.15);
+        }
+
+        .premium-search i {
+            color: var(--gray);
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .premium-search input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 15px;
+            background: transparent;
+        }
+
+        .premium-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .premium-notification {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .premium-notification i {
+            font-size: 20px;
+            color: var(--gray);
+            transition: color 0.3s ease;
+        }
+
+        .premium-notification:hover i {
+            color: var(--primary);
+        }
+
+        .premium-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--error);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .premium-user {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 50px;
+            transition: background 0.3s ease;
+        }
+
+        .premium-user:hover {
+            background: var(--light);
+        }
+
+        .premium-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+            overflow: hidden;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .premium-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-role {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* Premium Content */
+        .premium-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .content-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .content-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .premium-filters {
+            display: flex;
+            gap: 10px;
+        }
+
+        .premium-filter-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .premium-filter-btn i {
+            margin-right: 8px;
+        }
+
+        .premium-filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+        }
+
+        .premium-filter-btn:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Premium Course Grid */
+        .premium-courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .premium-course-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .premium-course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-image {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            overflow: hidden;
+        }
+
+        .course-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(0, 0, 0, 0.1) 100%);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .premium-course-content {
+            padding: 25px;
+        }
+
+        .course-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .course-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .course-info span {
+            display: flex;
+            align-items: center;
+        }
+
+        .course-info i {
+            margin-right: 5px;
+        }
+
+        .course-description {
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .course-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+
+        .course-students {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .course-students i {
+            margin-right: 5px;
+        }
+
+        .course-progress {
+            width: 60%;
+        }
+
+        .course-percent {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .premium-btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .premium-btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 10px rgba(67, 97, 238, 0.3);
+        }
+
+        .premium-btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(67, 97, 238, 0.4);
+        }
+
+        .premium-btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .premium-btn-outline:hover {
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .premium-btn-success {
+            background: linear-gradient(135deg, var(--success), #0d9666);
+            color: white;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .premium-btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        /* Premium Tasks */
+        .premium-tasks {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            color: var(--dark);
+        }
+
+        .section-title i {
+            margin-right: 12px;
+            color: var(--primary);
+            background: rgba(67, 97, 238, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .premium-task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .premium-task-item {
+            display: flex;
+            align-items: center;
+            padding: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .premium-task-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .premium-task-checkbox {
+            width: 22px;
+            height: 22px;
+            margin-right: 15px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .premium-task-details h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .premium-task-details p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .premium-task-date {
+            margin-left: auto;
+            font-size: 14px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Payment Modal */
+        .payment-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .payment-modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+        }
+
+        .payment-modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .payment-modal-header h2 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .payment-modal-header p {
+            color: var(--gray);
+            font-size: 16px;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+        }
+
+        .payment-option.selected {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        .payment-option i {
+            font-size: 24px;
+            margin-right: 15px;
+            color: var(--primary);
+        }
+
+        .payment-details {
+            margin-bottom: 25px;
+        }
+
+        .payment-price {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .payment-description {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .payment-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .payment-features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .payment-features li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+
+        /* Course Details Modal */
+        .course-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            padding: 20px;
+        }
+
+        .course-modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+
+        .course-modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+        }
+
+        .course-modal-header {
+            padding: 30px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .course-modal-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .course-modal-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .course-modal-content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .course-details h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .course-description-full {
+            line-height: 1.7;
+            margin-bottom: 25px;
+            color: var(--gray);
+        }
+
+        .course-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .course-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .course-features li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+
+        .course-sidebar {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 25px;
+            height: fit-content;
+        }
+
+        .course-instructor {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .instructor-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+
+        .instructor-info h4 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .instructor-info p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+
+        .course-stats-sidebar {
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Registration Modal */
+        .premium-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .premium-modal {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-modal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent), var(--secondary));
+        }
+
+        .premium-modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .premium-modal-header h2 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .premium-modal-header p {
+            color: var(--gray);
+            font-size: 16px;
+        }
+
+        .premium-form-group {
+            margin-bottom: 20px;
+        }
+
+        .premium-form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .premium-form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .premium-form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .premium-file-upload {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            border: 2px dashed var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .premium-file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(67, 97, 238, 0.02);
+        }
+
+        .premium-file-upload i {
+            font-size: 48px;
+            color: var(--gray);
+            margin-bottom: 15px;
+        }
+
+        .premium-file-upload input {
+            display: none;
+        }
+
+        .premium-avatar-preview {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border: 4px solid var(--primary);
+            display: none;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .premium-avatar-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .premium-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .premium-container {
+                flex-direction: column;
+                max-width: 100%;
+            }
+
+            .premium-sidebar {
+                width: 100%;
+                height: auto;
+            }
+
+            .premium-main {
+                width: 100%;
+            }
+
+            .premium-courses {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+
+            .course-modal-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .premium-header {
+                flex-direction: column;
+                height: auto;
+                padding: 15px;
+            }
+
+            .premium-search {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+
+            .premium-courses {
+                grid-template-columns: 1fr;
+            }
+
+            .content-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .premium-filters {
+                margin-top: 15px;
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .premium-filter-btn {
+                flex: 1;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Registration Modal -->
+    <div class="premium-modal-overlay" id="premiumRegistrationModal">
+        <div class="premium-modal">
+            <div class="premium-modal-header">
+                <h2>Premium Profil Yaratish</h2>
+                <p>EduPro platformasida hisobingizni yarating</p>
+            </div>
+            <form id="premiumRegistrationForm">
+                <div class="premium-form-group">
+                    <label for="premiumFirstName">Ism</label>
+                    <input type="text" id="premiumFirstName" class="premium-form-control"
+                        placeholder="Ismingizni kiriting" required>
+                </div>
+                <div class="premium-form-group">
+                    <label for="premiumLastName">Familiya</label>
+                    <input type="text" id="premiumLastName" class="premium-form-control"
+                        placeholder="Familiyangizni kiriting" required>
+                </div>
+                <div class="premium-form-group">
+                    <label>Profil rasmi</label>
+                    <div class="premium-avatar-preview" id="premiumAvatarPreview">
+                        <img id="premiumPreviewImage" src="" alt="Avatar preview">
+                    </div>
+                    <div class="premium-file-upload" id="premiumFileUpload">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Rasm yuklash uchun bosing yoki bu yerga sudrab keling</p>
+                        <input type="file" id="premiumAvatarInput" accept="image/*">
+                    </div>
+                </div>
+                <div class="premium-modal-footer">
+                    <button type="submit" class="premium-btn premium-btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Profilni Yaratish
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="payment-modal-overlay" id="paymentModal" style="display: none;">
+        <div class="payment-modal">
+            <div class="payment-modal-header">
+                <h2>Kursni Sotib Olish</h2>
+                <p>To'lov usulini tanlang va kursga kirish huquqiga ega bo'ling</p>
+            </div>
+            <div class="payment-details">
+                <div class="payment-price" id="coursePrice">$99.99</div>
+                <div class="payment-description" id="courseTitle">Kurs nomi</div>
+
+                <ul class="payment-features">
+                    <li><i class="fas fa-check"></i> Cheksiz kursga kirish</li>
+                    <li><i class="fas fa-check"></i> Sertifikat olish imkoniyati</li>
+                    <li><i class="fas fa-check"></i> Mentor yordami</li>
+                    <li><i class="fas fa-check"></i> Loyiha sharhlari</li>
+                </ul>
+            </div>
+
+            <div class="payment-options">
+                <div class="payment-option" data-method="card">
+                    <i class="fas fa-credit-card"></i>
+                    <div>
+                        <h4>Kredit Karta</h4>
+                        <p>Visa, Mastercard, UnionPay</p>
+                    </div>
+                </div>
+                <div class="payment-option" data-method="paypal">
+                    <i class="fab fa-paypal"></i>
+                    <div>
+                        <h4>PayPal</h4>
+                        <p>Tez va xavfsiz to'lov</p>
+                    </div>
+                </div>
+                <div class="payment-option" data-method="crypto">
+                    <i class="fas fa-coins"></i>
+                    <div>
+                        <h4>Kriptovalyuta</h4>
+                        <p>Bitcoin, Ethereum, USDT</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="premium-modal-footer">
+                <button class="premium-btn premium-btn-outline" id="cancelPayment">
+                    Bekor qilish
+                </button>
+                <button class="premium-btn premium-btn-success" id="confirmPayment">
+                    <i class="fas fa-lock"></i>
+                    To'lov qilish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Details Modal -->
+    <div class="course-modal-overlay" id="courseModal" style="display: none;">
+        <div class="course-modal">
+            <div class="course-modal-header">
+                <div>
+                    <h2 class="course-modal-title" id="modalCourseTitle">Kurs Nomi</h2>
+                    <div class="course-modal-price" id="modalCoursePrice">$99.99</div>
+                </div>
+                <button class="premium-btn premium-btn-outline" id="closeCourseModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="course-modal-content">
+                <div class="course-details">
+                    <h3>Kurs haqida</h3>
+                    <p class="course-description-full" id="modalCourseDescription">
+                        Bu kurs sizga zamonaviy veb-dizayn va dasturlash asoslarini o'rgatadi.
+                        Kurs davomida siz HTML, CSS, JavaScript va boshqa zamonaviy texnologiyalarni
+                        o'rganasiz. Har bir dars amaliy mashqlar va loyihalar bilan boyitilgan.
+                    </p>
+
+                    <h3>Kurs tarkibi</h3>
+                    <ul class="course-features">
+                        <li><i class="fas fa-play-circle"></i> 12 ta modul</li>
+                        <li><i class="fas fa-video"></i> 50+ video darslar</li>
+                        <li><i class="fas fa-file-alt"></i> 25 ta amaliy mashq</li>
+                        <li><i class="fas fa-project-diagram"></i> 5 ta real loyiha</li>
+                        <li><i class="fas fa-clock"></i> 30 soat kontent</li>
+                        <li><i class="fas fa-infinity"></i> Doimiy kirish huquqi</li>
+                        <li><i class="fas fa-certificate"></i> Sertifikat</li>
+                    </ul>
+
+                    <h3>Kimlar uchun mo'ljallangan?</h3>
+                    <p class="course-description-full">
+                        Bu kurs dasturlashni noldan o'rganmoqchi bo'lganlar va o'z bilimlarini
+                        mustahkamlamoqchi bo'lgan dasturchilar uchun mo'ljallangan. Hech qanday
+                        oldingi tajriba talab qilinmaydi.
+                    </p>
+                </div>
+
+                <div class="course-sidebar">
+                    <div class="course-instructor">
+                        <div class="instructor-avatar">AJ</div>
+                        <div class="instructor-info">
+                            <h4>Ali Jabborov</h4>
+                            <p>Senior Full-Stack Developer</p>
+                        </div>
+                    </div>
+
+                    <div class="course-stats-sidebar">
+                        <div class="stat-item">
+                            <span>Davomiylik:</span>
+                            <span>8 hafta</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Darajasi:</span>
+                            <span>Boshlang'ich</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Til:</span>
+                            <span>O'zbek</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>O'quvchilar:</span>
+                            <span>1,245</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>Reyting:</span>
+                            <span>4.9 ★</span>
+                        </div>
+                    </div>
+
+                    <button class="premium-btn premium-btn-primary" style="width: 100%; margin-top: 20px;"
+                        id="buyCourseBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        Kursni Sotib Olish
+                    </button>
+
+                    <button class="premium-btn premium-btn-outline" style="width: 100%; margin-top: 10px;">
+                        <i class="far fa-heart"></i>
+                        Sevimlilarga Qo'shish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium App -->
+    <div class="premium-container" id="premiumApp" style="display: none;">
+        <!-- Premium Sidebar -->
+        <div class="premium-sidebar">
+            <div class="sidebar-background"></div>
+            <div class="premium-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h1>EduPro</h1>
+                <span class="badge">PREMIUM</span>
+            </div>
+
+            <div class="premium-menu">
+                <div class="menu-title">Asosiy</div>
+                <div class="premium-menu-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Bosh sahifa</span>
+                </div>
+                <div class="premium-menu-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>Kurslarim</span>
+                </div>
+                <div class="premium-menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Topshiriqlar</span>
+                </div>
+
+                <div class="menu-title">O'quv Jarayoni</div>
+                <div class="premium-menu-item">
+                    <i class="fab fa-html5"></i>
+                    <span>HTML & CSS</span>
+                </div>
+                <div class="premium-menu-item">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </div>
+                <div class="premium-menu-item">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </div>
+                <div class="premium-menu-item">
+                    <i class="fas fa-database"></i>
+                    <span>Ma'lumotlar Bazasi</span>
+                </div>
+                <div class="premium-menu-item">
+                    <i class="fab fa-react"></i>
+                    <span>React JS</span>
+                </div>
+
+                <div class="menu-title">Yordam</div>
+                <div class="premium-menu-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Yordam Markazi</span>
+                </div>
+                <div class="premium-menu-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Sozlamalar</span>
+                </div>
+            </div>
+
+            <div class="premium-progress">
+                <div class="progress-title">
+                    <span>Umumiy Progress</span>
+                    <span>75%</span>
+                </div>
+                <div class="premium-progress-bar">
+                    <div class="premium-progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span>27/36 darslar</span>
+                    <span>Yakunlangan</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Premium Main Content -->
+        <div class="premium-main">
+            <div class="premium-header">
+                <div class="premium-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Kurslarni qidirish...">
+                </div>
+
+                <div class="premium-actions">
+                    <div class="premium-notification">
+                        <i class="fas fa-bell"></i>
+                        <div class="premium-badge">5</div>
+                    </div>
+
+                    <div class="premium-user">
+                        <div class="premium-avatar" id="premiumUserAvatar">
+                            <!-- Avatar will be inserted here by JavaScript -->
+                        </div>
+                        <div class="user-details">
+                            <div class="user-name" id="premiumUserName">Foydalanuvchi</div>
+                            <div class="user-role">Premium O'quvchi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="premium-content">
+                <div class="content-header">
+                    <h2>Barcha Kurslar</h2>
+                    <div class="premium-filters">
+                        <div class="premium-filter-btn active">
+                            <i class="fas fa-th"></i>
+                            <span>Barchasi</span>
+                        </div>
+                        <div class="premium-filter-btn">
+                            <i class="fas fa-play-circle"></i>
+                            <span>Davom etayotgan</span>
+                        </div>
+                        <div class="premium-filter-btn">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Yakunlangan</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-courses">
+                    <!-- Free Course -->
+                    <div class="premium-course-card">
+                        <div class="course-image" style="background: linear-gradient(135deg, #e44d26, #f16529);">
+                            <span>HTML & CSS</span>
+                            <div class="course-badge">Bepul</div>
+                        </div>
+                        <div class="premium-course-content">
+                            <h3 class="course-title">Veb-dizayn asoslari</h3>
+                            <div class="course-info">
+                                <span><i class="far fa-clock"></i> 12 soat</span>
+                                <span><i class="far fa-calendar"></i> 4 hafta</span>
+                            </div>
+                            <p class="course-description">HTML va CSS asoslarini o'rganing, zamonaviy va mobil mos
+                                veb-saytlar yarating.</p>
+                            <div class="course-stats">
+                                <div class="course-students">
+                                    <i class="fas fa-users"></i>
+                                    <span>2,450 o'quvchi</span>
+                                </div>
+                                <div class="course-progress">
+                                    <div class="premium-progress-bar">
+                                        <div class="premium-progress-fill" style="width: 75%;"></div>
+                                    </div>
+                                    <div class="course-percent">75%</div>
+                                </div>
+                            </div>
+                            <button class="premium-btn premium-btn-primary" style="margin-top: 20px; width: 100%;"
+                                onclick="openCourseModal('Veb-dizayn asoslari', 'Bu kurs sizga HTML va CSS asoslarini o\'rgatadi. Kurs davomida siz semantik HTML, CSS Grid, Flexbox va responsive design tamoyillarini o\'rganasiz. Har bir dars amaliy mashqlar bilan boyitilgan.', '$0')">
+                                <i class="fas fa-play-circle"></i>
+                                Bepul Boshlash
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Premium Course -->
+                    <div class="premium-course-card">
+                        <div class="course-image" style="background: linear-gradient(135deg, #f7df1e, #d4bb0c);">
+                            <span style="color: #000;">JavaScript</span>
+                            <div class="course-badge" style="color: #000;">Premium</div>
+                        </div>
+                        <div class="premium-course-content">
+                            <h3 class="course-title">JavaScript dasturlash</h3>
+                            <div class="course-info">
+                                <span><i class="far fa-clock"></i> 20 soat</span>
+                                <span><i class="far fa-calendar"></i> 6 hafta</span>
+                            </div>
+                            <p class="course-description">JavaScript asoslari, DOM manipulyatsiyasi va interaktiv
+                                veb-ilovalar yaratish.</p>
+                            <div class="course-stats">
+                                <div class="course-students">
+                                    <i class="fas fa-users"></i>
+                                    <span>1,289 o'quvchi</span>
+                                </div>
+                                <div class="course-progress">
+                                    <div class="premium-progress-bar">
+                                        <div class="premium-progress-fill" style="width: 30%;"></div>
+                                    </div>
+                                    <div class="course-percent">30%</div>
+                                </div>
+                            </div>
+                            <button class="premium-btn premium-btn-success" style="margin-top: 20px; width: 100%;"
+                                onclick="openCourseModal('JavaScript dasturlash', 'Bu kurs sizga JavaScript dasturlash tilini chuqur o\'rgatadi. Kurs davomida siz ES6+ xususiyatlari, DOM manipulyatsiyasi, Asinxron dasturlash, API lar bilan ishlash va real loyihalar yaratishni o\'rganasiz.', '$99.99')">
+                                <i class="fas fa-shopping-cart"></i>
+                                Sotib Olish - $99.99
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Premium Course -->
+                    <div class="premium-course-card">
+                        <div class="course-image" style="background: linear-gradient(135deg, #306998, #4b8bbe);">
+                            <span>Python</span>
+                            <div class="course-badge">Premium</div>
+                        </div>
+                        <div class="premium-course-content">
+                            <h3 class="course-title">Python dasturlash</h3>
+                            <div class="course-info">
+                                <span><i class="far fa-clock"></i> 30 soat</span>
+                                <span><i class="far fa-calendar"></i> 8 hafta</span>
+                            </div>
+                            <p class="course-description">Python dasturlash tilini o'rganing, ma'lumotlar tuzilmasi va
+                                algoritmlar.</p>
+                            <div class="course-stats">
+                                <div class="course-students">
+                                    <i class="fas fa-users"></i>
+                                    <span>3,420 o'quvchi</span>
+                                </div>
+                                <div class="course-progress">
+                                    <div class="premium-progress-bar">
+                                        <div class="premium-progress-fill" style="width: 100%;"></div>
+                                    </div>
+                                    <div class="course-percent">100%</div>
+                                </div>
+                            </div>
+                            <button class="premium-btn premium-btn-success" style="margin-top: 20px; width: 100%;"
+                                onclick="openCourseModal('Python dasturlash', 'Bu kurs sizga Python dasturlash tilini chuqur o\'rgatadi. Kurs davomida siz ma\'lumotlar tuzilmasi, algoritmlar, OOP, Django va Flask framework larini o\'rganasiz. Har bir modul real loyihalar bilan yakunlanadi.', '$149.99')">
+                                <i class="fas fa-shopping-cart"></i>
+                                Sotib Olish - $149.99
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Premium Course -->
+                    <div class="premium-course-card">
+                        <div class="course-image" style="background: linear-gradient(135deg, #61dafb, #21a0c3);">
+                            <span>React JS</span>
+                            <div class="course-badge">Premium</div>
+                        </div>
+                        <div class="premium-course-content">
+                            <h3 class="course-title">React JS va Redux</h3>
+                            <div class="course-info">
+                                <span><i class="far fa-clock"></i> 25 soat</span>
+                                <span><i class="far fa-calendar"></i> 7 hafta</span>
+                            </div>
+                            <p class="course-description">Zamonaviy React ilovalari yaratish, hooks, context va state
+                                management.</p>
+                            <div class="course-stats">
+                                <div class="course-students">
+                                    <i class="fas fa-users"></i>
+                                    <span>1,890 o'quvchi</span>
+                                </div>
+                                <div class="course-progress">
+                                    <div class="premium-progress-bar">
+                                        <div class="premium-progress-fill" style="width: 45%;"></div>
+                                    </div>
+                                    <div class="course-percent">45%</div>
+                                </div>
+                            </div>
+                            <button class="premium-btn premium-btn-success" style="margin-top: 20px; width: 100%;"
+                                onclick="openCourseModal('React JS va Redux', 'Bu kurs sizga zamonaviy React ilovalari yaratishni o\'rgatadi. Kurs davomida siz React hooks, Context API, Redux, React Router va boshqa zamonaviy texnologiyalarni o\'rganasiz. Har bir dars real loyihalar bilan amaliyot qilish imkoniyatini beradi.', '$129.99')">
+                                <i class="fas fa-shopping-cart"></i>
+                                Sotib Olish - $129.99
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="premium-tasks">
+                    <h3 class="section-title">
+                        <i class="fas fa-tasks"></i>
+                        Topshiriqlar
+                    </h3>
+
+                    <div class="premium-task-list">
+                        <div class="premium-task-item">
+                            <input type="checkbox" class="premium-task-checkbox">
+                            <div class="premium-task-details">
+                                <h4>HTML va CSS loyihasi</h4>
+                                <p>Shaxsiy portfel veb-sayt yaratish</p>
+                            </div>
+                            <div class="premium-task-date">
+                                <i class="far fa-calendar"></i>
+                                15.12.2023
+                            </div>
+                        </div>
+
+                        <div class="premium-task-item">
+                            <input type="checkbox" class="premium-task-checkbox">
+                            <div class="premium-task-details">
+                                <h4>JavaScript amaliyoti</h4>
+                                <p>Interaktiv veb-ilova yaratish</p>
+                            </div>
+                            <div class="premium-task-date">
+                                <i class="far fa-calendar"></i>
+                                22.12.2023
+                            </div>
+                        </div>
+
+                        <div class="premium-task-item">
+                            <input type="checkbox" class="premium-task-checkbox" checked>
+                            <div class="premium-task-details">
+                                <h4>Python dasturi</h4>
+                                <p>Ma'lumotlar tuzilmasi amaliyoti</p>
+                            </div>
+                            <div class="premium-task-date">
+                                <i class="far fa-calendar"></i>
+                                05.12.2023
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Premium Registration Functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const registrationModal = document.getElementById('premiumRegistrationModal');
+            const premiumApp = document.getElementById('premiumApp');
+            const registrationForm = document.getElementById('premiumRegistrationForm');
+            const avatarInput = document.getElementById('premiumAvatarInput');
+            const avatarPreview = document.getElementById('premiumAvatarPreview');
+            const previewImage = document.getElementById('premiumPreviewImage');
+            const fileUpload = document.getElementById('premiumFileUpload');
+            const userAvatar = document.getElementById('premiumUserAvatar');
+            const userName = document.getElementById('premiumUserName');
+
+            // Payment Modal Elements
+            const paymentModal = document.getElementById('paymentModal');
+            const courseModal = document.getElementById('courseModal');
+            const cancelPaymentBtn = document.getElementById('cancelPayment');
+            const confirmPaymentBtn = document.getElementById('confirmPayment');
+            const closeCourseModalBtn = document.getElementById('closeCourseModal');
+            const buyCourseBtn = document.getElementById('buyCourseBtn');
+
+            // Check if user already registered
+            const savedUser = localStorage.getItem('premiumUserProfile');
+            if (savedUser) {
+                const user = JSON.parse(savedUser);
+                displayUserProfile(user);
+                registrationModal.style.display = 'none';
+                premiumApp.style.display = 'flex';
+            } else {
+                registrationModal.style.display = 'flex';
+                premiumApp.style.display = 'none';
+            }
+
+            // File upload functionality
+            fileUpload.addEventListener('click', function () {
+                avatarInput.click();
+            });
+
+            fileUpload.addEventListener('dragover', function (e) {
+                e.preventDefault();
+                fileUpload.style.borderColor = 'var(--primary)';
+                fileUpload.style.background = 'rgba(67, 97, 238, 0.05)';
+            });
+
+            fileUpload.addEventListener('dragleave', function () {
+                fileUpload.style.borderColor = 'var(--border)';
+                fileUpload.style.background = 'transparent';
+            });
+
+            fileUpload.addEventListener('drop', function (e) {
+                e.preventDefault();
+                fileUpload.style.borderColor = 'var(--border)';
+                fileUpload.style.background = 'transparent';
+
+                const file = e.dataTransfer.files[0];
+                if (file && file.type.startsWith('image/')) {
+                    handleImageUpload(file);
+                }
+            });
+
+            avatarInput.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    handleImageUpload(file);
+                }
+            });
+
+            function handleImageUpload(file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    previewImage.src = e.target.result;
+                    avatarPreview.style.display = 'block';
+                    fileUpload.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+
+            // Form submission
+            registrationForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                const firstName = document.getElementById('premiumFirstName').value;
+                const lastName = document.getElementById('premiumLastName').value;
+                const avatar = previewImage.src || '';
+
+                const userProfile = {
+                    firstName,
+                    lastName,
+                    avatar
+                };
+
+                // Save to localStorage
+                localStorage.setItem('premiumUserProfile', JSON.stringify(userProfile));
+
+                // Display user profile
+                displayUserProfile(userProfile);
+
+                // Hide modal and show main app
+                registrationModal.style.display = 'none';
+                premiumApp.style.display = 'flex';
+            });
+
+            function displayUserProfile(user) {
+                // Set user name
+                userName.textContent = `${user.firstName} ${user.lastName}`;
+
+                // Set user avatar
+                if (user.avatar) {
+                    userAvatar.innerHTML = `<img src="${user.avatar}" alt="${user.firstName}">`;
+                } else {
+                    // Use initials if no avatar
+                    const initials = user.firstName.charAt(0) + user.lastName.charAt(0);
+                    userAvatar.textContent = initials;
+                    userAvatar.style.background = 'linear-gradient(135deg, var(--primary), var(--primary-dark))';
+                }
+            }
+
+            // Payment functionality
+            let selectedCourse = {};
+
+            function openCourseModal(title, description, price) {
+                selectedCourse = { title, description, price };
+
+                document.getElementById('modalCourseTitle').textContent = title;
+                document.getElementById('modalCourseDescription').textContent = description;
+                document.getElementById('modalCoursePrice').textContent = price;
+
+                courseModal.style.display = 'flex';
+            }
+
+            function openPaymentModal() {
+                document.getElementById('courseTitle').textContent = selectedCourse.title;
+                document.getElementById('coursePrice').textContent = selectedCourse.price;
+
+                courseModal.style.display = 'none';
+                paymentModal.style.display = 'flex';
+            }
+
+            function closePaymentModal() {
+                paymentModal.style.display = 'none';
+            }
+
+            // Event listeners for payment
+            buyCourseBtn.addEventListener('click', openPaymentModal);
+            closeCourseModalBtn.addEventListener('click', function () {
+                courseModal.style.display = 'none';
+            });
+            cancelPaymentBtn.addEventListener('click', closePaymentModal);
+
+            // Payment method selection
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function () {
+                    paymentOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+
+            // Confirm payment
+            confirmPaymentBtn.addEventListener('click', function () {
+                const selectedMethod = document.querySelector('.payment-option.selected');
+                if (!selectedMethod) {
+                    alert('Iltimos, to\'lov usulini tanlang!');
+                    return;
+                }
+
+                alert(`Tabriklaymiz! Siz "${selectedCourse.title}" kursini muvaffaqiyatli sotib oldingiz!`);
+                closePaymentModal();
+
+                // Here you would typically send payment data to your backend
+                console.log('Payment processed:', {
+                    course: selectedCourse.title,
+                    price: selectedCourse.price,
+                    method: selectedMethod.dataset.method
+                });
+            });
+
+            // Progress bar animation
+            const progressBars = document.querySelectorAll('.premium-progress-fill');
+
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 500);
+            });
+
+            // Menu item active state
+            const menuItems = document.querySelectorAll('.premium-menu-item');
+            menuItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Filter buttons active state
+            const filterBtns = document.querySelectorAll('.premium-filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function () {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Task completion
+            const taskCheckboxes = document.querySelectorAll('.premium-task-checkbox');
+            taskCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function () {
+                    const taskItem = this.closest('.premium-task-item');
+                    if (this.checked) {
+                        taskItem.style.opacity = '0.7';
+                        taskItem.style.textDecoration = 'line-through';
+                    } else {
+                        taskItem.style.opacity = '1';
+                        taskItem.style.textDecoration = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
